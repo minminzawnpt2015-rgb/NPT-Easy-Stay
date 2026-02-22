@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPT EasyStay — Naypyidaw's All-in-One Travel Agent</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gd: #1A3524; --gd2: #0f2318;
+  --gm: #2E7D5B; --gl: #3DA876; --gxl: #c2dfc9; --gxs: #e8f5ee;
+  --gold: #C9A84C; --gold-l: #fff8e7; --gold-d: #9a7830;
+  --white: #ffffff; --bg: #f4f9f6; --border: #d4eadc;
+  --text: #1A2E25; --sub: #4a7060; --muted: #8aab97;
+  --shadow: rgba(26,53,36,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans Myanmar','Lora',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden;}
+
+/* ═══ SCROLL BAR ═══ */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--gd2);}
+::-webkit-scrollbar-thumb{background:var(--gm);border-radius:3px;}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shimmer{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes slideRight{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.appear{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.appear.visible{opacity:1;transform:translateY(0);}
+
+/* ═══ NAVBAR ═══ */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(26,53,36,.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(61,168,118,.2);
+  padding:0 40px;
+  display:flex;align-items:center;height:68px;
+  transition:all .3s;
+}
+nav.scrolled{background:rgba(15,35,24,.99);box-shadow:0 4px 32px rgba(0,0,0,.3);}
+.nav-left{display:flex;align-items:center;gap:12px;}
+.nav-brand{font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:#fff;letter-spacing:1px;}
+.nav-brand span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:4px;margin-left:36px;}
+.nav-links a{color:rgba(255,255,255,.65);font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;text-decoration:none;transition:all .2s;letter-spacing:.5px;}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08);}
+.nav-links a.active{color:var(--gold);}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.nav-btn{padding:9px 22px;border-radius:24px;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .2s;letter-spacing:.5px;font-family:'Noto Sans Myanmar',sans-serif;}
+.nav-btn.outline{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:rgba(255,255,255,.8);}
+.nav-btn.outline:hover{border-color:var(--gl);color:var(--gl);}
+.nav-btn.solid{background:var(--gold);color:var(--gd);font-weight:700;}
+.nav-btn.solid:hover{background:#e0b83e;transform:translateY(-1px);box-shadow:0 4px 16px rgba(201,168,76,.4);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:2px;background:rgba(255,255,255,.8);border-radius:1px;transition:.3s;}
+
+/* ═══ HERO ═══ */
+.hero {
+  min-height:100vh;
+  background:linear-gradient(160deg, var(--gd2) 0%, var(--gd) 40%, #1d5a34 100%);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.hero-bg {
+  position:absolute;inset:0;pointer-events:none;
+}
+.hero-bg-circle {
+  position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.04);
+}
+.hero-bg-circle:nth-child(1){width:700px;height:700px;top:-200px;right:-100px;animation:shimmer 6s ease infinite;}
+.hero-bg-circle:nth-child(2){width:400px;height:400px;bottom:-100px;left:-80px;}
+.hero-bg-circle:nth-child(3){width:200px;height:200px;top:30%;left:40%;}
+.hero-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(61,168,118,.12),transparent 70%);top:10%;right:5%;}
+
+.hero-inner {
+  max-width:1100px;margin:0 auto;padding:100px 40px 60px;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  position:relative;z-index:1;width:100%;
+}
+.hero-left {}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);
+  padding:6px 16px;border-radius:20px;
+  font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);
+  text-transform:uppercase;margin-bottom:24px;
+  animation:fadeUp .6s ease both;
+}
+.hero-h1{
+  font-family:'Cinzel',serif;
+  font-size:50px;font-weight:900;color:#fff;
+  line-height:1.1;margin-bottom:8px;
+  animation:fadeUp .6s .1s ease both;
+}
+.hero-h1 span{
+  display:block;font-size:26px;font-weight:600;
+  color:var(--gl);letter-spacing:6px;text-transform:uppercase;
+  margin-bottom:6px;font-family:'Cinzel',serif;
+}
+.hero-desc{
+  font-size:16px;color:rgba(255,255,255,.65);
+  max-width:480px;margin-bottom:36px;line-height:1.9;
+  animation:fadeUp .6s .2s ease both;
+}
+.hero-desc strong{color:var(--gold);}
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:fadeUp .6s .3s ease both;
+}
+.btn-primary{
+  padding:14px 32px;border-radius:30px;
+  background:var(--gold);color:var(--gd);
+  font-size:14px;font-weight:700;
+  border:none;cursor:pointer;
+  transition:all .25s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  font-family:'Noto Sans Myanmar',sans-serif;
+  box-shadow:0 8px 24px rgba(201,168,76,.35);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(201,168,76,.5);background:#e0b83e;}
+.btn-secondary{
+  padding:14px 32px;border-radius:30px;
+  background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(255,255,255,.25);
+  color:#fff;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .25s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  font-family:'Noto Sans Myanmar',sans-serif;
+}
+.btn-secondary:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);}
+
+.hero-stats{
+  display:flex;gap:28px;margin-top:40px;
+  animation:fadeUp .6s .4s ease both;
+}
+.h-stat{text-align:center;}
+.h-stat-n{font-family:'Cinzel',serif;font-size:26px;font-weight:700;color:var(--gold);}
+.h-stat-l{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:1px;margin-top:2px;}
+
+/* Parliament illustration */
+.hero-right{
+  display:flex;justify-content:center;align-items:center;
+  animation:fadeUp .6s .2s ease both;
+}
+.parliament-wrap{
+  position:relative;
+  animation:float 5s ease-in-out infinite;
+}
+.parliament-glow{
+  position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);
+  width:200px;height:30px;border-radius:50%;
+  background:rgba(61,168,118,.3);
+  filter:blur(20px);
+}
+
+/* ═══ BOOKING BAR ═══ */
+.booking-bar {
+  background:var(--white);
+  box-shadow:0 8px 48px var(--shadow);
+  border-radius:20px;
+  padding:28px 32px;
+  max-width:1000px;margin:-40px auto 0;
+  position:relative;z-index:10;
+  border:1px solid var(--border);
+}
+.booking-bar-title{
+  font-size:13px;font-weight:700;color:var(--sub);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:16px;
+}
+.booking-form{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:12px;align-items:end;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.form-input,.form-select{
+  padding:11px 14px;border-radius:10px;
+  border:1.5px solid var(--border);
+  background:var(--bg);
+  font-size:14px;color:var(--text);
+  font-family:'Noto Sans Myanmar',sans-serif;
+  transition:border-color .2s;
+  width:100%;
+}
+.form-input:focus,.form-select:focus{outline:none;border-color:var(--gm);}
+.search-btn{
+  padding:11px 28px;border-radius:10px;
+  background:var(--gm);color:#fff;
+  font-size:14px;font-weight:700;
+  border:none;cursor:pointer;
+  transition:all .2s;
+  white-space:nowrap;
+  font-family:'Noto Sans Myanmar',sans-serif;
+}
+.search-btn:hover{background:var(--gl);transform:translateY(-1px);}
+
+/* ═══ SECTION COMMONS ═══ */
+section{padding:88px 40px;}
+.container{max-width:1100px;margin:0 auto;}
+.sec-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gm);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.sec-eyebrow::before{content:'';width:20px;height:2px;background:var(--gold);border-radius:1px;}
+.sec-title{font-family:'Cinzel',serif;font-size:34px;font-weight:700;color:var(--gd);margin-bottom:12px;line-height:1.25;}
+.sec-desc{font-size:15px;color:var(--sub);max-width:560px;line-height:1.8;margin-bottom:48px;}
+
+/* ═══ SERVICES ═══ */
+#services{background:var(--white);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.service-card{
+  border:1px solid var(--border);border-radius:24px;
+  overflow:hidden;cursor:pointer;
+  transition:all .3s;
+  position:relative;
+}
+.service-card:hover{transform:translateY(-8px);box-shadow:0 24px 64px var(--shadow);}
+.service-img{
+  height:200px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;font-size:56px;
+}
+.sc-hotel{background:linear-gradient(135deg,var(--gd),var(--gm));}
+.sc-event{background:linear-gradient(135deg,#2d1a5c,#5a3da8);}
+.sc-limo{background:linear-gradient(135deg,#1a1a2e,#2c2c6c);}
+.sc-tour{background:linear-gradient(135deg,#1a3d2b,#2d7a4f);}
+.sc-pkg{background:linear-gradient(135deg,#5a2d1a,var(--gold-d));}
+.sc-vip{background:linear-gradient(135deg,#1a1a1a,#3d3d3d);}
+.sc-badge{
+  position:absolute;top:14px;left:14px;
+  background:var(--gold);color:var(--gd);
+  font-size:10px;font-weight:700;padding:4px 10px;border-radius:12px;letter-spacing:1px;
+}
+.service-body{padding:24px;}
+.sc-title{font-size:18px;font-weight:700;color:var(--gd);margin-bottom:6px;}
+.sc-mm{font-size:13px;color:var(--sub);line-height:1.7;margin-bottom:16px;}
+.sc-features{display:flex;flex-direction:column;gap:4px;margin-bottom:16px;}
+.sc-feat{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px;}
+.sc-feat::before{content:'✓';color:var(--gl);font-weight:700;flex-shrink:0;}
+.sc-price{
+  display:inline-flex;align-items:baseline;gap:4px;
+  font-family:'Cinzel',serif;
+}
+.sc-from{font-size:11px;color:var(--muted);}
+.sc-amount{font-size:22px;font-weight:700;color:var(--gm);}
+.sc-unit{font-size:12px;color:var(--muted);}
+.sc-book-btn{
+  display:block;width:100%;margin-top:16px;
+  padding:11px;border-radius:12px;
+  background:var(--gxs);border:1.5px solid var(--gxl);
+  color:var(--gm);font-size:13px;font-weight:700;
+  cursor:pointer;text-align:center;transition:all .2s;
+  font-family:'Noto Sans Myanmar',sans-serif;text-decoration:none;
+}
+.sc-book-btn:hover{background:var(--gm);color:#fff;border-color:var(--gm);}
+
+/* ═══ HOTELS ═══ */
+#hotels{background:var(--bg);}
+.hotels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.hotel-card{
+  background:var(--white);border-radius:20px;overflow:hidden;
+  border:1px solid var(--border);transition:all .3s;cursor:pointer;
+}
+.hotel-card:hover{transform:translateY(-6px);box-shadow:0 20px 56px var(--shadow);}
+.hotel-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;}
+.hotel-stars{position:absolute;bottom:12px;left:12px;display:flex;gap:2px;}
+.hotel-stars span{color:var(--gold);font-size:13px;}
+.hotel-badge{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:10px;}
+.hc1{background:linear-gradient(135deg,#1a2a1a,#2d5a3a);}
+.hc2{background:linear-gradient(135deg,#1a1a2a,#2a3d6c);}
+.hc3{background:linear-gradient(135deg,#2a1a0a,#6c4a1a);}
+.hc4{background:linear-gradient(135deg,#0a1a2a,#1a4a6c);}
+.hc5{background:linear-gradient(135deg,#1a2a0a,#3d6c1a);}
+.hc6{background:linear-gradient(135deg,#2a0a1a,#6c1a3d);}
+.hotel-body{padding:18px;}
+.hotel-name{font-size:15px;font-weight:700;color:var(--gd);margin-bottom:4px;}
+.hotel-loc{font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:4px;}
+.hotel-price-row{display:flex;align-items:baseline;justify-content:space-between;}
+.hotel-price{font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:var(--gm);}
+.hotel-per{font-size:11px;color:var(--muted);}
+.hotel-book{
+  display:block;width:100%;margin-top:12px;padding:9px;
+  border-radius:10px;background:var(--gm);color:#fff;
+  font-size:12px;font-weight:700;border:none;cursor:pointer;
+  transition:all .2s;font-family:'Noto Sans Myanmar',sans-serif;
+  text-decoration:none;text-align:center;
+}
+.hotel-book:hover{background:var(--gl);}
+
+/* ═══ WHY US ═══ */
+#about{background:var(--gd);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.why-left{}
+.why-title{font-family:'Cinzel',serif;font-size:36px;font-weight:700;color:#fff;margin-bottom:16px;line-height:1.2;}
+.why-title span{color:var(--gold);}
+.why-desc{font-size:15px;color:rgba(255,255,255,.65);margin-bottom:32px;line-height:1.9;}
+.founder-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:24px;display:flex;gap:18px;align-items:center;
+}
+.founder-av{
+  width:72px;height:72px;border-radius:50%;border:2px solid var(--gold);
+  background:linear-gradient(135deg,var(--gm),var(--gl));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:#fff;
+  flex-shrink:0;
+}
+.founder-info-name{font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:#fff;}
+.founder-info-role{font-size:13px;color:var(--gold);margin-top:2px;}
+.founder-info-desc{font-size:13px;color:rgba(255,255,255,.6);margin-top:6px;line-height:1.6;}
+.why-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.why-feat{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:20px;
+}
+.wf-icon{font-size:26px;margin-bottom:10px;}
+.wf-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;}
+.wf-desc{font-size:13px;color:rgba(255,255,255,.55);line-height:1.6;}
+
+/* ═══ TESTIMONIALS ═══ */
+#testimonials{background:var(--bg);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.testi-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:20px;padding:24px;
+  transition:all .3s;
+}
+.testi-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px var(--shadow);}
+.testi-stars{display:flex;gap:3px;margin-bottom:14px;}
+.testi-stars span{color:var(--gold);font-size:16px;}
+.testi-text{font-size:14px;color:var(--sub);line-height:1.8;margin-bottom:18px;font-style:italic;}
+.testi-quote{font-size:40px;color:var(--gxl);line-height:.5;margin-bottom:10px;font-family:Georgia,serif;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0;}
+.av1{background:linear-gradient(135deg,var(--gm),var(--gl));}
+.av2{background:linear-gradient(135deg,#5a2da8,#8a5dd4);}
+.av3{background:linear-gradient(135deg,var(--gold-d),var(--gold));}
+.testi-name{font-size:14px;font-weight:700;color:var(--gd);}
+.testi-origin{font-size:12px;color:var(--muted);}
+
+/* ═══ BOOKING MODAL ═══ */
+#bookingModal{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;padding:20px;
+}
+#bookingModal.open{display:flex;animation:fadeIn .3s ease both;}
+.modal-box{
+  background:var(--white);border-radius:28px;
+  width:100%;max-width:560px;max-height:90vh;overflow-y:auto;
+  box-shadow:0 32px 96px rgba(0,0,0,.3);
+  animation:fadeUp .3s ease both;
+}
+.modal-head{
+  background:linear-gradient(135deg,var(--gd),#254d35);
+  padding:28px 32px;border-radius:28px 28px 0 0;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:#fff;}
+.modal-close{background:rgba(255,255,255,.15);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.modal-close:hover{background:rgba(255,255,255,.3);}
+.modal-body{padding:28px 32px;}
+.mform-group{margin-bottom:18px;}
+.mform-label{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;display:block;}
+.mform-input,.mform-select,.mform-textarea{
+  width:100%;padding:12px 16px;border-radius:12px;
+  border:1.5px solid var(--border);background:var(--bg);
+  font-size:14px;color:var(--text);font-family:'Noto Sans Myanmar',sans-serif;
+  transition:border-color .2s;
+}
+.mform-input:focus,.mform-select:focus,.mform-textarea:focus{outline:none;border-color:var(--gm);}
+.mform-textarea{height:90px;resize:none;}
+.mform-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.mform-submit{
+  width:100%;padding:14px;border-radius:14px;
+  background:var(--gm);color:#fff;
+  font-size:15px;font-weight:700;border:none;cursor:pointer;
+  transition:all .2s;font-family:'Noto Sans Myanmar',sans-serif;
+  margin-top:8px;
+}
+.mform-submit:hover{background:var(--gl);transform:translateY(-1px);}
+.success-msg{display:none;text-align:center;padding:24px;}
+.success-icon{font-size:56px;margin-bottom:12px;}
+.success-title{font-size:20px;font-weight:700;color:var(--gd);margin-bottom:8px;}
+.success-desc{font-size:14px;color:var(--sub);}
+
+/* ═══ CONTACT ═══ */
+#contact{background:var(--white);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.contact-info{}
+.contact-items{display:flex;flex-direction:column;gap:16px;margin-top:28px;}
+.ci{display:flex;gap:16px;align-items:flex-start;}
+.ci-icon{width:46px;height:46px;border-radius:14px;background:var(--gxs);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.ci-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.ci-value{font-size:14px;color:var(--text);font-weight:600;margin-top:2px;}
+.social-row{display:flex;gap:12px;margin-top:28px;}
+.soc-btn{
+  padding:10px 20px;border-radius:24px;
+  font-size:13px;font-weight:700;
+  border:1.5px solid var(--border);
+  color:var(--gd);background:var(--white);
+  cursor:pointer;transition:all .2s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  font-family:'Noto Sans Myanmar',sans-serif;
+}
+.soc-btn:hover{background:var(--gxs);border-color:var(--gxl);}
+.soc-btn.fb:hover{background:#e8f0fe;border-color:#aac4f4;color:#1a56db;}
+.soc-btn.vb:hover{background:#f3eafe;border-color:#c4a4f0;color:#7c3aed;}
+.soc-btn.wh:hover{background:#e8fdf0;border-color:#a4e8c0;color:#16a34a;}
+.contact-form-wrap{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:24px;padding:32px;
+}
+.cf-title{font-size:18px;font-weight:700;color:var(--gd);margin-bottom:20px;}
+
+/* ═══ CTA BANNER ═══ */
+.cta-banner{
+  background:linear-gradient(135deg,var(--gd) 0%,#1d5a34 100%);
+  padding:64px 40px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-banner::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:600px;height:600px;border-radius:50%;border:1px solid rgba(255,255,255,.05);}
+.cta-title{font-family:'Cinzel',serif;font-size:36px;font-weight:700;color:#fff;margin-bottom:12px;}
+.cta-title span{color:var(--gold);}
+.cta-desc{font-size:16px;color:rgba(255,255,255,.65);max-width:500px;margin:0 auto 32px;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--gd2);padding:48px 40px 24px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1100px;margin:0 auto;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
+.footer-brand{font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:10px;}
+.footer-brand span{color:var(--gold);}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,.45);line-height:1.7;max-width:260px;}
+.footer-col-title{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:14px;}
+.footer-links{display:flex;flex-direction:column;gap:8px;}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.55);text-decoration:none;transition:.2s;}
+.footer-links a:hover{color:var(--gl);}
+.footer-bottom{max-width:1100px;margin:24px auto 0;display:flex;align-items:center;justify-content:space-between;}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.3);}
+.footer-made{font-size:12px;color:rgba(255,255,255,.25);}
+
+/* ═══ WHATSAPP FLOAT ═══ */
+.float-contact{
+  position:fixed;bottom:28px;right:28px;z-index:500;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+}
+.float-btn{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;cursor:pointer;border:none;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+  transition:all .2s;
+}
+.float-btn:hover{transform:scale(1.1);}
+.float-fb{background:#1877f2;}
+.float-vb{background:#7c3aed;}
+.float-tooltip{
+  position:absolute;right:64px;top:50%;transform:translateY(-50%);
+  background:var(--gd);color:#fff;
+  font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;
+  white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;
+}
+.float-btn:hover .float-tooltip{opacity:1;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:40px;text-align:center;}
+  .hero-right{display:none;}
+  .hero-h1{font-size:36px;}
+  .hero-btns{justify-content:center;}
+  .hero-stats{justify-content:center;}
+  .booking-form{grid-template-columns:1fr 1fr;}
+  .services-grid,.hotels-grid,.testi-grid{grid-template-columns:1fr 1fr;}
+  .why-grid,.contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  section{padding:64px 20px;}
+  .cta-banner{padding:48px 20px;}
+  footer{padding:40px 20px 20px;}
+}
+@media(max-width:560px){
+  .services-grid,.hotels-grid,.testi-grid,.why-features{grid-template-columns:1fr;}
+  .booking-form{grid-template-columns:1fr;}
+  .hero-h1{font-size:28px;}
+  .sec-title{font-size:26px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .booking-bar{margin:0 16px;padding:20px;}
+  nav{padding:0 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-left">
+    <svg width="32" height="38" viewBox="0 0 64 72" fill="none">
+      <rect x="4" y="62" width="56" height="2" rx="1" fill="#3DA876" opacity=".4"/>
+      <rect x="4" y="50" width="8" height="12" rx="1" fill="rgba(255,255,255,.2)"/>
+      <polygon points="4,50 8,44 12,50" fill="#3DA876"/>
+      <rect x="10" y="46" width="10" height="16" rx="1" fill="rgba(255,255,255,.15)"/>
+      <polygon points="10,46 15,39 20,46" fill="#4CAF87"/>
+      <rect x="34" y="46" width="10" height="16" rx="1" fill="rgba(255,255,255,.15)"/>
+      <polygon points="34,46 39,39 44,46" fill="#4CAF87"/>
+      <rect x="42" y="50" width="8" height="12" rx="1" fill="rgba(255,255,255,.2)"/>
+      <polygon points="42,50 46,44 50,50" fill="#3DA876"/>
+      <rect x="18" y="42" width="28" height="20" rx="1" fill="rgba(255,255,255,.12)"/>
+      <rect x="21" y="34" width="22" height="10" rx="1" fill="rgba(255,255,255,.15)"/>
+      <polygon points="18,42 32,30 46,42" fill="#3DA876"/>
+      <polygon points="21,34 32,24 43,34" fill="#4CAF87"/>
+      <polygon points="24,28 32,20 40,28" fill="#56C491"/>
+      <rect x="29" y="10" width="6" height="12" rx="1" fill="#3DA876"/>
+      <polygon points="28,12 32,2 36,12" fill="#4CAF87"/>
+      <circle cx="32" cy="2" r="2.5" fill="#C9A84C"/>
+    </svg>
+    <div class="nav-brand">NPT <span>EasyStay</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#hotels">Hotels</a>
+      <a href="#about">About</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn outline" onclick="openModal()">📞 Quick Inquiry</button>
+    <button class="nav-btn solid" onclick="openModal()">Book Now</button>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle"></div>
+    <div class="hero-glow"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">🏛️ Naypyidaw's #1 Travel Agent</div>
+      <h1 class="hero-h1">
+        <span>EasyStay</span>
+        NPT
+      </h1>
+      <p class="hero-desc">
+        နေပြည်တော်သို့ လာသည့် မည်သူမဆို — <strong>Hotel, Event, Limousine</strong> အပါအဝင် လိုအပ်သည့်အရာ အားလုံးကို တစ်နေရာထဲမှ ချောမွေ့လွယ်ကူစွာ ဖြေရှင်းပေးသည်
+      </p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary" onclick="openModal()">🗓️ Book Now — Instant</a>
+        <a href="#services" class="btn-secondary">🏨 View Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat"><div class="h-stat-n">15+</div><div class="h-stat-l">Yrs Experience</div></div>
+        <div class="h-stat"><div class="h-stat-n">30+</div><div class="h-stat-l">Hotel Partners</div></div>
+        <div class="h-stat"><div class="h-stat-n">500+</div><div class="h-stat-l">Events Done</div></div>
+        <div class="h-stat"><div class="h-stat-n">NPT</div><div class="h-stat-l">Only Specialist</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="parliament-wrap">
+        <div class="parliament-glow"></div>
+        <svg width="320" height="340" viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ground -->
+          <rect x="20" y="300" width="280" height="6" rx="3" fill="#3DA876" opacity=".5"/>
+          <ellipse cx="160" cy="316" rx="130" ry="12" fill="#3DA876" opacity=".12"/>
+          <!-- Far left wing -->
+          <rect x="20" y="248" width="40" height="52" rx="2" fill="#1e4a2c"/>
+          <polygon points="20,248 40,220 60,248" fill="#2E7D5B"/>
+          <rect x="28" y="256" width="8" height="40" rx="1" fill="#3DA876" opacity=".4"/>
+          <rect x="42" y="256" width="8" height="40" rx="1" fill="#3DA876" opacity=".4"/>
+          <!-- Left wing -->
+          <rect x="54" y="232" width="54" height="68" rx="2" fill="#1e5a30"/>
+          <polygon points="54,232 81,196 108,232" fill="#3DA876"/>
+          <rect x="62" y="242" width="10" height="56" rx="1" fill="#4CAF87" opacity=".35"/>
+          <rect x="78" y="242" width="10" height="56" rx="1" fill="#4CAF87" opacity=".35"/>
+          <rect x="94" y="242" width="10" height="56" rx="1" fill="#4CAF87" opacity=".35"/>
+          <!-- Right wing -->
+          <rect x="212" y="232" width="54" height="68" rx="2" fill="#1e5a30"/>
+          <polygon points="212,232 239,196 266,232" fill="#3DA876"/>
+          <rect x="220" y="242" width="10" height="56" rx="1" fill="#4CAF87" opacity=".35"/>
+          <rect x="236" y="242" width="10" height="56" rx="1" fill="#4CAF87" opacity=".35"/>
+          <rect x="252" y="242" width="10" height="56" rx="1" fill="#4CAF87" opacity=".35"/>
+          <!-- Far right wing -->
+          <rect x="260" y="248" width="40" height="52" rx="2" fill="#1e4a2c"/>
+          <polygon points="260,248 280,220 300,248" fill="#2E7D5B"/>
+          <rect x="268" y="256" width="8" height="40" rx="1" fill="#3DA876" opacity=".4"/>
+          <rect x="282" y="256" width="8" height="40" rx="1" fill="#3DA876" opacity=".4"/>
+          <!-- Main body -->
+          <rect x="96" y="212" width="128" height="88" rx="2" fill="#1e5a30"/>
+          <!-- Main body tier 2 -->
+          <rect x="108" y="178" width="104" height="38" rx="2" fill="#247040"/>
+          <!-- Main body tier 3 -->
+          <rect x="122" y="152" width="76" height="30" rx="2" fill="#2E7D5B"/>
+          <!-- Roofs -->
+          <polygon points="96,212 160,170 224,212" fill="#3DA876"/>
+          <polygon points="108,178 160,140 212,178" fill="#4CAF87" opacity=".9"/>
+          <polygon points="122,152 160,118 198,152" fill="#56C491"/>
+          <!-- Mini towers -->
+          <rect x="108" y="196" width="18" height="18" rx="1" fill="#1e4a2c"/>
+          <polygon points="108,196 117,184 126,196" fill="#3DA876"/>
+          <rect x="194" y="196" width="18" height="18" rx="1" fill="#1e4a2c"/>
+          <polygon points="194,196 203,184 212,196" fill="#3DA876"/>
+          <!-- Spire -->
+          <rect x="150" y="80" width="20" height="42" rx="2" fill="#3DA876"/>
+          <polygon points="148,90 160,40 172,90" fill="#4CAF87"/>
+          <!-- Finial -->
+          <circle cx="160" cy="38" r="10" fill="#C9A84C" opacity=".4"/>
+          <circle cx="160" cy="38" r="7" fill="#C9A84C"/>
+          <circle cx="160" cy="38" r="4" fill="#F0C050"/>
+          <!-- Windows main -->
+          <rect x="110" y="230" width="18" height="22" rx="1" fill="#0d1f14" opacity=".7"/>
+          <rect x="134" y="230" width="18" height="22" rx="1" fill="#3DA876" opacity=".25"/>
+          <rect x="158" y="230" width="18" height="22" rx="1" fill="#0d1f14" opacity=".7"/>
+          <rect x="182" y="230" width="18" height="22" rx="1" fill="#3DA876" opacity=".25"/>
+          <rect x="206" y="230" width="18" height="22" rx="1" fill="#0d1f14" opacity=".7"/>
+          <!-- Tier 2 windows -->
+          <rect x="118" y="188" width="14" height="16" rx="1" fill="#0d1f14" opacity=".6"/>
+          <rect x="138" y="188" width="14" height="16" rx="1" fill="#3DA876" opacity=".2"/>
+          <rect x="158" y="188" width="14" height="16" rx="1" fill="#0d1f14" opacity=".6"/>
+          <rect x="178" y="188" width="14" height="16" rx="1" fill="#3DA876" opacity=".2"/>
+          <rect x="196" y="188" width="14" height="16" rx="1" fill="#0d1f14" opacity=".6"/>
+          <!-- Tier 3 windows -->
+          <rect x="130" y="160" width="12" height="14" rx="1" fill="#0d1f14" opacity=".5"/>
+          <rect x="148" y="160" width="12" height="14" rx="1" fill="#3DA876" opacity=".2"/>
+          <rect x="166" y="160" width="12" height="14" rx="1" fill="#0d1f14" opacity=".5"/>
+          <rect x="182" y="160" width="12" height="14" rx="1" fill="#3DA876" opacity=".2"/>
+          <!-- Door -->
+          <rect x="145" y="270" width="30" height="30" rx="3" fill="#0d1f14" opacity=".8"/>
+          <rect x="153" y="278" width="6" height="22" rx="1" fill="#3DA876" opacity=".4"/>
+          <rect x="161" y="278" width="6" height="22" rx="1" fill="#3DA876" opacity=".4"/>
+          <!-- Columns -->
+          <rect x="120" y="252" width="5" height="48" rx="2" fill="rgba(255,255,255,.06)"/>
+          <rect x="196" y="252" width="5" height="48" rx="2" fill="rgba(255,255,255,.06)"/>
+          <!-- Flag top glow -->
+          <circle cx="160" cy="38" r="18" fill="rgba(201,168,76,.12)"/>
+        </svg>
+        <!-- Floating badges -->
+        <div style="position:absolute;top:20px;right:-30px;background:rgba(26,53,36,.9);border:1px solid rgba(61,168,118,.4);border-radius:14px;padding:10px 14px;backdrop-filter:blur(8px);">
+          <div style="font-size:10px;color:rgba(255,255,255,.5);letter-spacing:1px;">RESPONSE</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;">⚡ 30 min</div>
+        </div>
+        <div style="position:absolute;bottom:60px;left:-40px;background:rgba(26,53,36,.9);border:1px solid rgba(201,168,76,.4);border-radius:14px;padding:10px 14px;backdrop-filter:blur(8px);">
+          <div style="font-size:10px;color:rgba(255,255,255,.5);letter-spacing:1px;">EXPERIENCE</div>
+          <div style="font-size:13px;font-weight:700;color:#C9A84C;">15+ Years</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING BAR -->
+<div style="max-width:1100px;margin:-50px auto 0;padding:0 40px;position:relative;z-index:10;">
+  <div class="booking-bar appear">
+    <div class="booking-bar-title">🗓️ Quick Booking Inquiry</div>
+    <div class="booking-form">
+      <div class="form-group">
+        <label class="form-label">Service</label>
+        <select class="form-select" id="qService">
+          <option>🏨 Hotel Booking</option>
+          <option>🚗 Limousine / Car</option>
+          <option>🎉 Event Planning</option>
+          <option>📦 Full Package</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Check In</label>
+        <input type="date" class="form-input" id="qDate">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Guests</label>
+        <select class="form-select" id="qGuests">
+          <option>1 Person</option>
+          <option>2 Persons</option>
+          <option>3-5 Persons</option>
+          <option>6-10 Persons</option>
+          <option>10+ Persons</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Budget</label>
+        <select class="form-select" id="qBudget">
+          <option>Any Budget</option>
+          <option>Under 100k</option>
+          <option>100k – 300k</option>
+          <option>300k – 500k</option>
+          <option>500k+</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="openModal()">🔍 Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="sec-eyebrow appear">Our Services</div>
+    <div class="sec-title appear">ဝန်ဆောင်မှု အမျိုးအစားများ</div>
+    <div class="sec-desc appear">Hotel မှ Event အထိ — NPT EasyStay တစ်ကုမ္ပဏီထဲမှ All-in-One ဖြေရှင်းပေးသည်</div>
+    <div class="services-grid">
+
+      <div class="service-card appear">
+        <div class="service-img sc-hotel">
+          <span>🏨</span>
+          <div class="sc-badge">BEST SELLER</div>
+        </div>
+        <div class="service-body">
+          <div class="sc-title">Hotel Booking</div>
+          <div class="sc-mm">နေပြည်တော်ရှိ ဟိုတယ် ၃၀+ ခု — Luxury မှ Budget အထိ — အကောင်းဆုံးနှုန်းဖြင့် Booking ပြုလုပ်ပေးသည်</div>
+          <div class="sc-features">
+            <div class="sc-feat">Instant Confirmation</div>
+            <div class="sc-feat">Best Rate Guarantee</div>
+            <div class="sc-feat">Free Breakfast Option</div>
+            <div class="sc-feat">Airport Transfer Included</div>
+          </div>
+          <div class="sc-price"><span class="sc-from">from</span><span class="sc-amount">20,000</span><span class="sc-unit">ကျပ်/ည</span></div>
+          <a href="#" class="sc-book-btn" onclick="openModal();return false;">Book a Hotel</a>
+        </div>
+      </div>
+
+      <div class="service-card appear">
+        <div class="service-img sc-limo">
+          <span>🚗</span>
+        </div>
+        <div class="service-body">
+          <div class="sc-title">Limousine & Car Service</div>
+          <div class="sc-mm">Airport Transfer, City Tour, Long Distance — VIP Limousine မှ Standard Car အထိ — Safe & Comfortable ဝန်ဆောင်မှု</div>
+          <div class="sc-features">
+            <div class="sc-feat">Airport Pickup / Drop</div>
+            <div class="sc-feat">NPT City Tour (Full Day)</div>
+            <div class="sc-feat">VIP Limousine (Weddings)</div>
+            <div class="sc-feat">Yangon-NPT Long Distance</div>
+          </div>
+          <div class="sc-price"><span class="sc-from">from</span><span class="sc-amount">25,000</span><span class="sc-unit">ကျပ်/trip</span></div>
+          <a href="#" class="sc-book-btn" onclick="openModal();return false;">Book a Car</a>
+        </div>
+      </div>
+
+      <div class="service-card appear">
+        <div class="service-img sc-event">
+          <span>🎉</span>
+          <div class="sc-badge">SPECIALIST</div>
+        </div>
+        <div class="service-body">
+          <div class="sc-title">Event Planning</div>
+          <div class="sc-mm">မင်္ဂလာပွဲ၊ Anniversary၊ Corporate Conference၊ Birthday Party — 15 နှစ်ကျော် Hotel Experience ဖြင့် Perfect Event ဖန်တီးပေးသည်</div>
+          <div class="sc-features">
+            <div class="sc-feat">Wedding Reception Full Package</div>
+            <div class="sc-feat">Corporate Conference Setup</div>
+            <div class="sc-feat">Anniversary & Birthday Party</div>
+            <div class="sc-feat">Decoration + Catering + MC</div>
+          </div>
+          <div class="sc-price"><span class="sc-from">from</span><span class="sc-amount">300,000</span><span class="sc-unit">ကျပ်</span></div>
+          <a href="#" class="sc-book-btn" onclick="openModal();return false;">Plan an Event</a>
+        </div>
+      </div>
+
+      <div class="service-card appear">
+        <div class="service-img sc-tour">
+          <span>🗺️</span>
+        </div>
+        <div class="service-body">
+          <div class="sc-title">NPT City Tour</div>
+          <div class="sc-mm">နေပြည်တော် ၏ ကြည့်ရှုနေရာများ — Zoo, Safari, Pagoda, Fountain — Professional Tour Guide နှင့်အတူ</div>
+          <div class="sc-features">
+            <div class="sc-feat">Naypyidaw Zoo & Safari</div>
+            <div class="sc-feat">Uppatasanti Pagoda</div>
+            <div class="sc-feat">National Museum Tour</div>
+            <div class="sc-feat">Water Fountain Garden</div>
+          </div>
+          <div class="sc-price"><span class="sc-from">from</span><span class="sc-amount">60,000</span><span class="sc-unit">ကျပ်/day</span></div>
+          <a href="#" class="sc-book-btn" onclick="openModal();return false;">Book City Tour</a>
+        </div>
+      </div>
+
+      <div class="service-card appear">
+        <div class="service-img sc-pkg">
+          <span>📦</span>
+          <div class="sc-badge">BEST VALUE</div>
+        </div>
+        <div class="service-body">
+          <div class="sc-title">Full Package Deal</div>
+          <div class="sc-mm">Hotel + Car + City Tour + Breakfast — အားလုံးပါသော Bundle Package ဖြင့် Save ထပ်ပိုရသည်</div>
+          <div class="sc-features">
+            <div class="sc-feat">1 Night Hotel (Deluxe Room)</div>
+            <div class="sc-feat">Airport Transfer (2 way)</div>
+            <div class="sc-feat">Half Day City Tour</div>
+            <div class="sc-feat">Breakfast Included</div>
+          </div>
+          <div class="sc-price"><span class="sc-from">from</span><span class="sc-amount">95,000</span><span class="sc-unit">ကျပ်/person</span></div>
+          <a href="#" class="sc-book-btn" onclick="openModal();return false;">Get Package</a>
+        </div>
+      </div>
+
+      <div class="service-card appear">
+        <div class="service-img sc-vip">
+          <span>⭐</span>
+          <div class="sc-badge">PREMIUM</div>
+        </div>
+        <div class="service-body">
+          <div class="sc-title">VIP & Corporate Service</div>
+          <div class="sc-mm">Government Delegation, International Visitors, Corporate Teams — Protocol-level ဝန်ဆောင်မှုဖြင့် VIP Experience ပေးသည်</div>
+          <div class="sc-features">
+            <div class="sc-feat">Dedicated Personal Concierge</div>
+            <div class="sc-feat">5-Star Hotel Arrangements</div>
+            <div class="sc-feat">VIP Airport Reception</div>
+            <div class="sc-feat">24/7 WhatsApp Support</div>
+          </div>
+          <div class="sc-price"><span class="sc-from">from</span><span class="sc-amount">500,000</span><span class="sc-unit">ကျပ်</span></div>
+          <a href="#" class="sc-book-btn" onclick="openModal();return false;">Enquire VIP</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOTELS -->
+<section id="hotels">
+  <div class="container">
+    <div class="sec-eyebrow appear">Partner Hotels</div>
+    <div class="sec-title appear">နေပြည်တော် Hotel များ</div>
+    <div class="sec-desc appear">NPT EasyStay Partnership ရှိသော ဟိုတယ်များ — Best Rate ဖြင့် Booking ပြုလုပ်ပေးသည်</div>
+    <div class="hotels-grid">
+
+      <div class="hotel-card appear">
+        <div class="hotel-img hc1">
+          <span>🏰</span>
+          <div class="hotel-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="hotel-badge">5 STAR</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-name">Hilton Naypyidaw</div>
+          <div class="hotel-loc">📍 ဟိုတယ်ဇုန်၊ နေပြည်တော်</div>
+          <div class="hotel-price-row">
+            <div><div class="hotel-price">150,000 ကျပ်</div><div class="hotel-per">per night</div></div>
+            <div style="font-size:12px;color:var(--muted);">Breakfast ပါ</div>
+          </div>
+          <a href="#" class="hotel-book" onclick="openModal();return false;">Book Now</a>
+        </div>
+      </div>
+
+      <div class="hotel-card appear">
+        <div class="hotel-img hc2">
+          <span>🏛️</span>
+          <div class="hotel-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="hotel-badge">5 STAR</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-name">Hotel Max Naypyidaw</div>
+          <div class="hotel-loc">📍 ဒက်ခ်ချိတ်ဇုန်၊ နေပြည်တော်</div>
+          <div class="hotel-price-row">
+            <div><div class="hotel-price">120,000 ကျပ်</div><div class="hotel-per">per night</div></div>
+            <div style="font-size:12px;color:var(--muted);">Pool ပါ</div>
+          </div>
+          <a href="#" class="hotel-book" onclick="openModal();return false;">Book Now</a>
+        </div>
+      </div>
+
+      <div class="hotel-card appear">
+        <div class="hotel-img hc3">
+          <span>🏩</span>
+          <div class="hotel-stars"><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="hotel-badge">4 STAR</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-name">Jade Hill Resort</div>
+          <div class="hotel-loc">📍 ပိုင်တိန်ရပ်ကွက်၊ နေပြည်တော်</div>
+          <div class="hotel-price-row">
+            <div><div class="hotel-price">75,000 ကျပ်</div><div class="hotel-per">per night</div></div>
+            <div style="font-size:12px;color:var(--muted);">Garden View</div>
+          </div>
+          <a href="#" class="hotel-book" onclick="openModal();return false;">Book Now</a>
+        </div>
+      </div>
+
+      <div class="hotel-card appear">
+        <div class="hotel-img hc4">
+          <span>🏢</span>
+          <div class="hotel-stars"><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="hotel-badge">4 STAR</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-name">Pine Hill Hotel</div>
+          <div class="hotel-loc">📍 Lanmadaw Township</div>
+          <div class="hotel-price-row">
+            <div><div class="hotel-price">65,000 ကျပ်</div><div class="hotel-per">per night</div></div>
+            <div style="font-size:12px;color:var(--muted);">City View</div>
+          </div>
+          <a href="#" class="hotel-book" onclick="openModal();return false;">Book Now</a>
+        </div>
+      </div>
+
+      <div class="hotel-card appear">
+        <div class="hotel-img hc5">
+          <span>🏨</span>
+          <div class="hotel-stars"><span>★</span><span>★</span><span>★</span></div>
+          <div class="hotel-badge">3 STAR</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-name">Myoma Hotel NPT</div>
+          <div class="hotel-loc">📍 မြို့မဇုန်၊ နေပြည်တော်</div>
+          <div class="hotel-price-row">
+            <div><div class="hotel-price">40,000 ကျပ်</div><div class="hotel-per">per night</div></div>
+            <div style="font-size:12px;color:var(--muted);">Budget Friendly</div>
+          </div>
+          <a href="#" class="hotel-book" onclick="openModal();return false;">Book Now</a>
+        </div>
+      </div>
+
+      <div class="hotel-card appear" style="border:2px dashed var(--gxl);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;cursor:pointer;" onclick="openModal()">
+        <div style="font-size:40px;margin-bottom:12px;">➕</div>
+        <div style="font-size:16px;font-weight:700;color:var(--gm);margin-bottom:6px;">More Hotels</div>
+        <div style="font-size:13px;color:var(--sub);">30+ Partner Hotels — Budget မည်မျှဖြင့် မည်သည့် Hotel ကိုမဆို ရှာပေးနိုင်သည်</div>
+        <div class="hotel-book" style="margin-top:20px;max-width:180px;" onclick="openModal()">Inquire Now</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / WHY US -->
+<section id="about">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-left appear">
+        <div class="sec-eyebrow" style="color:rgba(255,255,255,.4);">About Founder</div>
+        <div class="why-title">
+          <span>MinMin</span> —<br>
+          Your Naypyidaw<br>Travel Expert
+        </div>
+        <div class="why-desc">PARKROYAL Hotel Duty Manager ၁၅ နှစ်ကျော် Experience ဖြင့် — Hotel, Event, Guest Service နယ်ပယ်တွင် ကျွမ်းကျင်မှု အမြင့်ဆုံး ဝန်ဆောင်မှုပေးသူ</div>
+        <div class="founder-card">
+          <div class="founder-av">M</div>
+          <div>
+            <div class="founder-info-name">MinMin</div>
+            <div class="founder-info-role">Founder & CEO — NPT EasyStay</div>
+            <div class="founder-info-desc">PARKROYAL Hotel · Duty Manager · 15+ Years · Event Planner · Guest Relations Expert</div>
+          </div>
+        </div>
+      </div>
+      <div class="why-features appear">
+        <div class="why-feat">
+          <div class="wf-icon">🏨</div>
+          <div class="wf-title">Hotel Industry Insider</div>
+          <div class="wf-desc">15 နှစ်ကျော် Hotel Experience — Naypyidaw ၏ မည်သည့် Hotel ကမျှ မသိနိုင်သောအရာများကို MinMin သိသည်</div>
+        </div>
+        <div class="why-feat">
+          <div class="wf-icon">🎉</div>
+          <div class="wf-title">500+ Events Completed</div>
+          <div class="wf-desc">Wedding, Conference, VIP Function — Perfect Event ဖန်တီးပေးနိုင်သည့် Experience ရှိသည်</div>
+        </div>
+        <div class="why-feat">
+          <div class="wf-icon">⚡</div>
+          <div class="wf-title">30 Min Response</div>
+          <div class="wf-desc">Inquiry ပေးပို့သည့်အချိန်မှ မိနစ် ၃၀ အတွင်း ပြန်ကြားမည် — ၂၄/၇ Support</div>
+        </div>
+        <div class="why-feat">
+          <div class="wf-icon">🌏</div>
+          <div class="wf-title">NPT Only Specialist</div>
+          <div class="wf-desc">နေပြည်တော်ကို သီးသန့်ဖြင့် Focus — ဤမြို့ကို အကောင်းဆုံးသိသောသူ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="sec-eyebrow appear">Reviews</div>
+    <div class="sec-title appear">Customer သူများပြောသည်</div>
+    <div class="sec-desc appear">NPT EasyStay ကို သုံးစွဲပြီးသော Customer များ၏ Feedback စစ်စစ်များ</div>
+    <div class="testi-grid">
+      <div class="testi-card appear">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Yangon မှ Meeting တက်ရမည်ဆိုပြီး NPT EasyStay ကို Inbox မှာ Message ပေးပို့ပါတယ်။ မိနစ် ၂၀ အတွင်းမှာပဲ Hotel Confirmation ရခဲ့ပါတယ်။ ဈေးနှုန်းကလည်း သင့်တင့်ပြီး Hotel ကလည်း အဆင်ပြေပါတယ်။ ကျေးဇူးပါ MinMin!</div>
+        <div class="testi-author">
+          <div class="testi-av av1">T</div>
+          <div><div class="testi-name">Thet Zin</div><div class="testi-origin">Yangon Business Traveler</div></div>
+        </div>
+      </div>
+      <div class="testi-card appear">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="testi-quote">"</div>
+        <div class="testi-text">ကျွန်မတို့ မင်္ဂလာပွဲကို NPT မှာ ကျင်းပမည်ဆိုပြီး Event Planning ကို NPT EasyStay ကိုပဲ အပ်ခဲ့ပါတယ်။ MinMin ရဲ့ Experience ကြောင့် ပွဲက အတော်ကောင်းကောင်းကျင်းပနိုင်ခဲ့ပါတယ်။ Hotel, Limo, Decoration — အားလုံး One Stop ဖြစ်ပြီး Stress မကြုံရပါ!</div>
+        <div class="testi-author">
+          <div class="testi-av av2">S</div>
+          <div><div class="testi-name">Su Su Hlaing</div><div class="testi-origin">Wedding Client, Mandalay</div></div>
+        </div>
+      </div>
+      <div class="testi-card appear">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Our company sends delegates to Naypyidaw regularly. Since we started using NPT EasyStay, all logistics are handled perfectly. MinMin's hotel industry background means we always get the best rooms at great prices. Highly recommended for corporate travel!</div>
+        <div class="testi-author">
+          <div class="testi-av av3">K</div>
+          <div><div class="testi-name">Ko Kyaw</div><div class="testi-origin">HR Manager, Yangon Company</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div style="position:relative;z-index:1;">
+    <div class="cta-title">နေပြည်တော်သို့ <span>လာမည်လား?</span></div>
+    <p class="cta-desc">NPT EasyStay ကို ဆက်သွယ်ပါ — Hotel, Car, Event — အားလုံးကို တစ်ဖုန်းထဲမှ ဖြေရှင်းပေးပါမည်</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-primary" onclick="openModal();return false;">🗓️ Book Now — Free Consultation</a>
+      <a href="viber://contact?number=+959xxxxxxxx" class="btn-secondary">💬 Viber ဖြင့် ဆက်သွယ်ပါ</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info appear">
+        <div class="sec-eyebrow">Contact Us</div>
+        <div class="sec-title" style="margin-bottom:8px;">ဆက်သွယ်ရန်</div>
+        <p style="font-size:14px;color:var(--sub);margin-bottom:4px;">မည်သည့်မေးခွန်းမဆို — MinMin မှ ကိုယ်တိုင် ဖြေကြားပါမည်</p>
+        <div class="contact-items">
+          <div class="ci">
+            <div class="ci-icon">📱</div>
+            <div><div class="ci-label">Phone / WhatsApp</div><div class="ci-value">+95 9xx xxx xxxx</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">💬</div>
+            <div><div class="ci-label">Viber</div><div class="ci-value">+95 9xx xxx xxxx</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">📘</div>
+            <div><div class="ci-label">Facebook Page</div><div class="ci-value">NPT EasyStay</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">📍</div>
+            <div><div class="ci-label">Location</div><div class="ci-value">Naypyidaw, Myanmar</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">🕐</div>
+            <div><div class="ci-label">Working Hours</div><div class="ci-value">7:00 AM – 10:00 PM (Daily)</div></div>
+          </div>
+        </div>
+        <div class="social-row">
+          <a href="#" class="soc-btn fb">📘 Facebook</a>
+          <a href="#" class="soc-btn vb">💬 Viber</a>
+          <a href="#" class="soc-btn wh">📱 WhatsApp</a>
+        </div>
+      </div>
+      <div class="contact-form-wrap appear">
+        <div class="cf-title">✉️ Send an Inquiry</div>
+        <div id="contactFormArea">
+          <div class="mform-group">
+            <label class="mform-label">Your Name</label>
+            <input type="text" class="mform-input" placeholder="နာမည် ထည့်ပါ" id="cf_name">
+          </div>
+          <div class="mform-row">
+            <div class="mform-group">
+              <label class="mform-label">Phone</label>
+              <input type="tel" class="mform-input" placeholder="09xxxxxxxx" id="cf_phone">
+            </div>
+            <div class="mform-group">
+              <label class="mform-label">Service</label>
+              <select class="mform-select" id="cf_service">
+                <option>Hotel Booking</option>
+                <option>Limousine</option>
+                <option>Event Planning</option>
+                <option>Full Package</option>
+                <option>City Tour</option>
+              </select>
+            </div>
+          </div>
+          <div class="mform-group">
+            <label class="mform-label">Date</label>
+            <input type="date" class="mform-input" id="cf_date">
+          </div>
+          <div class="mform-group">
+            <label class="mform-label">Message</label>
+            <textarea class="mform-textarea" placeholder="အသေးစိတ် ရေးသားပါ..." id="cf_msg"></textarea>
+          </div>
+          <button class="mform-submit" onclick="submitContactForm()">📨 Send Inquiry — MinMin ကို ဆက်သွယ်ပါ</button>
+        </div>
+        <div id="contactSuccess" style="display:none;text-align:center;padding:32px 0;">
+          <div style="font-size:52px;margin-bottom:12px;">✅</div>
+          <div style="font-size:18px;font-weight:700;color:var(--gd);margin-bottom:8px;">Inquiry ရောက်ရှိပါပြီ!</div>
+          <div style="font-size:14px;color:var(--sub);">MinMin မှ မိနစ် ၃၀ အတွင်း ဆက်သွယ်ပါမည်။ ကျေးဇူးတင်ပါသည် 🙏</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">NPT <span>EasyStay</span></div>
+      <div class="footer-tagline">နေပြည်တော် ၏ ပထမဆုံး All-in-One Travel Agent — Hotel, Event, Limousine တစ်နေရာထဲမှ</div>
+      <div style="display:flex;gap:10px;margin-top:20px;">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;">📘</div>
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;">💬</div>
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;">📱</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <div class="footer-links">
+        <a href="#">Hotel Booking</a>
+        <a href="#">Limousine</a>
+        <a href="#">Event Planning</a>
+        <a href="#">City Tour</a>
+        <a href="#">Full Package</a>
+        <a href="#">VIP Service</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Naypyidaw</div>
+      <div class="footer-links">
+        <a href="#">Hotel Zone</a>
+        <a href="#">NPT Zoo</a>
+        <a href="#">Uppatasanti</a>
+        <a href="#">Water Fountain</a>
+        <a href="#">National Museum</a>
+        <a href="#">NPT Safari</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <div class="footer-links">
+        <a href="#">About MinMin</a>
+        <a href="#">Vision & Mission</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Reviews</a>
+        <a href="#">Facebook Page</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom" style="max-width:1100px;margin:24px auto 0;">
+    <div class="footer-copy">© 2025 NPT EasyStay · Founded by MinMin · Naypyidaw, Myanmar</div>
+    <div class="footer-made">Hotel · Event · Limousine · All-in-One</div>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">🗓️ Book with NPT EasyStay</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="modalForm">
+        <div class="mform-group">
+          <label class="mform-label">Your Name — နာမည်</label>
+          <input type="text" class="mform-input" id="m_name" placeholder="ဦး/မ နာမည်">
+        </div>
+        <div class="mform-row">
+          <div class="mform-group">
+            <label class="mform-label">Phone</label>
+            <input type="tel" class="mform-input" id="m_phone" placeholder="09xxxxxxxx">
+          </div>
+          <div class="mform-group">
+            <label class="mform-label">Service Type</label>
+            <select class="mform-select" id="m_service">
+              <option>🏨 Hotel Booking</option>
+              <option>🚗 Limousine / Car</option>
+              <option>🎉 Event Planning</option>
+              <option>🗺️ City Tour</option>
+              <option>📦 Full Package</option>
+              <option>⭐ VIP Service</option>
+            </select>
+          </div>
+        </div>
+        <div class="mform-row">
+          <div class="mform-group">
+            <label class="mform-label">Check-in Date</label>
+            <input type="date" class="mform-input" id="m_checkin">
+          </div>
+          <div class="mform-group">
+            <label class="mform-label">Guests</label>
+            <select class="mform-select" id="m_guests">
+              <option>1 Person</option>
+              <option>2 Persons</option>
+              <option>3-5 Persons</option>
+              <option>6-10 Persons</option>
+              <option>10+ Persons</option>
+            </select>
+          </div>
+        </div>
+        <div class="mform-group">
+          <label class="mform-label">Budget Range</label>
+          <select class="mform-select" id="m_budget">
+            <option>Flexible / Any Budget</option>
+            <option>Under 100,000 ကျပ်</option>
+            <option>100,000 – 300,000 ကျပ်</option>
+            <option>300,000 – 500,000 ကျပ်</option>
+            <option>500,000+ ကျပ်</option>
+          </select>
+        </div>
+        <div class="mform-group">
+          <label class="mform-label">Special Requests</label>
+          <textarea class="mform-textarea" id="m_msg" placeholder="အထူးလိုအပ်ချက်များ ရေးသားပါ..."></textarea>
+        </div>
+        <button class="mform-submit" onclick="submitBooking()">✅ Submit Booking Request</button>
+        <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px;">MinMin မှ မိနစ် ၃၀ အတွင်း ဆက်သွယ်ပါမည် 📞</p>
+      </div>
+      <div class="success-msg" id="modalSuccess">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">Booking Request ရောက်ရှိပါပြီ!</div>
+        <div class="success-desc">MinMin မှ မိနစ် ၃၀ အတွင်း ဆက်သွယ်ပါမည်။<br>NPT EasyStay ကို ယုံကြည်မှုပေးသည့်အတွက် ကျေးဇူးတင်ပါသည် 🙏</div>
+        <button class="mform-submit" style="margin-top:24px;max-width:200px;margin-left:auto;margin-right:auto;display:block;" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-contact">
+  <div style="position:relative;display:flex;align-items:center;">
+    <div class="float-btn float-fb" title="Facebook" onclick="window.open('#')">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.532-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+    </div>
+    <div class="float-tooltip">Facebook Page</div>
+  </div>
+  <div style="position:relative;display:flex;align-items:center;">
+    <div class="float-btn float-vb" title="Viber" onclick="window.open('#')">💬</div>
+    <div class="float-tooltip">Viber Chat</div>
+  </div>
+</div>
+
+<script>
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Intersection observer for appear animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.appear').forEach(el => observer.observe(el));
+
+// Modal
+function openModal() {
+  document.getElementById('bookingModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('bookingModal').classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    document.getElementById('modalForm').style.display = 'block';
+    document.getElementById('modalSuccess').style.display = 'none';
+  }, 300);
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('bookingModal')) closeModal();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function submitBooking() {
+  const name = document.getElementById('m_name').value;
+  const phone = document.getElementById('m_phone').value;
+  if (!name || !phone) { alert('နာမည်နှင့် ဖုန်းနံပါတ် ဖြည့်ပါ'); return; }
+  document.getElementById('modalForm').style.display = 'none';
+  document.getElementById('modalSuccess').style.display = 'block';
+}
+
+function submitContactForm() {
+  const name = document.getElementById('cf_name').value;
+  const phone = document.getElementById('cf_phone').value;
+  if (!name || !phone) { alert('နာမည်နှင့် ဖုန်းနံပါတ် ဖြည့်ပါ'); return; }
+  document.getElementById('contactFormArea').style.display = 'none';
+  document.getElementById('contactSuccess').style.display = 'block';
+}
+
+function toggleMenu() {
+  // mobile menu toggle placeholder
+  const links = document.querySelector('.nav-links');
+  if (links) links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+}
+
+// Set default date to today
+const today = new Date().toISOString().split('T')[0];
+document.querySelectorAll('input[type=date]').forEach(el => el.min = today);
+</script>
+</body>
+</html>
